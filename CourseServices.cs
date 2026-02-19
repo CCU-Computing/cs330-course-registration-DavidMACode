@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Data;
 
 namespace cs330_proj1
 {
@@ -10,10 +11,33 @@ namespace cs330_proj1
 
         //As a student, I want to search for course offerings that meet core goals 
         // so that I can register easily for courses that meet my program requirements
-         public List<CourseOffering> getOfferingsByGoalIdAndSemester(String theGoalId, String semester) {
-          //finish this method during the tutorial 
-          return null;
+         public List<CourseOffering> getOfferingsByGoalIdAndSemester(string theGoalId, string semester){
+    // Pull offerings from the repo (your in-memory "database")
+  
+   return new List<CourseOffering>();
+
+    }
+   public List<CourseOffering> getCourseOfferingsBySemester(string semesterOrYear)
+{
+    List<CourseOffering> results = new List<CourseOffering>();
+
+    foreach (CourseOffering o in repo.Offerings)
+    {
+        // If you pass "Spring 2021" => exact-ish match
+        // If you pass "2021" => year-only filter
+        if (o.Semester != null && o.Semester.Contains(semesterOrYear))
+        {
+            results.Add(o);
         }
+    }
+
+    return results;
+}
+
+
+
+
+
 
         
         //Add more service functions here, as needed, for the project
