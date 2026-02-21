@@ -19,6 +19,13 @@ namespace cs330courses
             }
             Console.WriteLine("---------");
 
+            Console.WriteLine("User-Story-4");
+            var theList4 = service.getCourseOfferingsBySemesterAndDept("Spring 2022","ARTS");
+            foreach(CourseOffering c in theList4) {
+                Console.WriteLine(c);
+            }
+            Console.WriteLine("---------");
+
             
             // Make each of the next 6 sections of code work
             /*
@@ -34,13 +41,6 @@ namespace cs330courses
             }
             Console.WriteLine("---------");
 
-            List<CourseOffering> theList4 = service.getCourseOfferingsBySemesterAndDept("Fall 2020","CSCI");
-            foreach(CourseOffering c in theList4) {
-                Console.WriteLine(c);
-            }
-            Console.WriteLine("---------");
-
-            
             List<Course> theList5 = service.getCoursesByGoalId("CG2");
             foreach(Course c in theList5) {
                 Console.WriteLine(c);

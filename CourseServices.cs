@@ -12,9 +12,32 @@ namespace cs330_proj1
         // so that I can register easily for courses that meet my program requirements
          public List<CourseOffering> getOfferingsByGoalIdAndSemester(String theGoalId, String semester) {
           //finish this method during the tutorial 
-          return null;
+          return new List<CourseOffering>();
         }
+        public List<CourseOffering> getCourseOfferingsBySemesterAndDept(string semester, string dept)
+{
+    List<CourseOffering> results = new List<CourseOffering>();
 
+    foreach (CourseOffering o in repo.Offerings)
+    {
+        // Defensive checks so you don't crash if something is null
+        if (o == null || o.Semester == null || o.TheCourse == null || o.TheCourse.Name == null)
+            continue;
+
+      bool semesterMatch = o.Semester.IndexOf(semester, StringComparison.OrdinalIgnoreCase) >= 0;
+       string courseDept = o.TheCourse.Name.Split(' ')[0];   // "ARTD" from "ARTD 201"
+        bool deptMatch = courseDept.Equals(dept, StringComparison.OrdinalIgnoreCase);
+
+
+
+        if (semesterMatch && deptMatch)
+        {
+            results.Add(o);
+        }
+    }
+
+    return results;
+}
         
         //Add more service functions here, as needed, for the project
 
